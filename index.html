@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Interactive web report for an e-commerce conversion funnel case study.">
+    <title>E-commerce Funnel Diagnostic</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="progress" id="progress"></div>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="E-commerce funnel diagnostic home">
+        <span class="brand-mark"></span>
+        <span>Funnel Diagnostic</span>
+      </a>
+      <nav class="top-nav" aria-label="Report navigation">
+        <a href="#diagnosis">Diagnosis</a>
+        <a href="#segments">Segments</a>
+        <a href="#impact">Impact</a>
+        <a href="#actions">Actions</a>
+      </nav>
+      <a class="source-link" href="assets/report/case_study_report.tex" download>LaTeX</a>
+    </header>
+
+    <main id="top">
+      <section class="hero-section">
+        <div class="hero-copy">
+          <p class="eyebrow">Data Analyst Case Study</p>
+          <h1>E-commerce conversion funnel diagnostic</h1>
+          <p class="hero-text">
+            Stable home traffic hides a sharp post-February funnel collapse. The most important signal is not gender:
+            it is the interaction between month, device, and funnel step.
+          </p>
+
+          <div class="kpi-strip" aria-label="Key report metrics">
+            <article class="kpi">
+              <span class="kpi-value">90,400</span>
+              <span class="kpi-label">Home visitors</span>
+            </article>
+            <article class="kpi">
+              <span class="kpi-value">452</span>
+              <span class="kpi-label">Purchases</span>
+            </article>
+            <article class="kpi">
+              <span class="kpi-value">0.5%</span>
+              <span class="kpi-label">Overall conversion</span>
+            </article>
+            <article class="kpi alert">
+              <span class="kpi-value">4x</span>
+              <span class="kpi-label">Conversion drop after Feb</span>
+            </article>
+          </div>
+        </div>
+
+        <figure class="hero-visual chart-frame">
+          <img src="assets/charts/01_neon_funnel_volume.png" alt="Overall funnel volume from 90,400 home visitors to 452 purchase confirmations.">
+        </figure>
+      </section>
+
+      <section class="section-band" id="diagnosis">
+        <div class="section-heading">
+          <p class="eyebrow">Core Diagnosis</p>
+          <h2>The funnel breaks before purchase confirmation</h2>
+          <p>
+            The confirmation page is only the final state. The main business problem is that too few users reach it.
+            The biggest drop-offs occur at Home to Search and Search to Payment.
+          </p>
+        </div>
+
+        <div class="flow-grid">
+          <article class="flow-step">
+            <span class="flow-number">90,400</span>
+            <span class="flow-label">Home</span>
+          </article>
+          <article class="flow-step">
+            <span class="flow-number">45,200</span>
+            <span class="flow-label">Search</span>
+            <span class="flow-rate">50.0% retained</span>
+          </article>
+          <article class="flow-step">
+            <span class="flow-number">6,030</span>
+            <span class="flow-label">Payment</span>
+            <span class="flow-rate">13.3% retained</span>
+          </article>
+          <article class="flow-step">
+            <span class="flow-number">452</span>
+            <span class="flow-label">Confirmation</span>
+            <span class="flow-rate">7.5% retained</span>
+          </article>
+        </div>
+
+        <div class="chart-grid two">
+          <figure class="chart-frame reveal">
+            <img src="assets/charts/02_monthly_conversion_rates.png" alt="Monthly conversion rates showing a sharp decline after February.">
+          </figure>
+          <figure class="chart-frame reveal">
+            <img src="assets/charts/06_conversion_heatmap.png" alt="Heatmap of monthly conversion rates by funnel step.">
+          </figure>
+        </div>
+      </section>
+
+      <section class="section-band split-section">
+        <div class="section-heading compact">
+          <p class="eyebrow">Traffic Stability</p>
+          <h2>Home traffic stays flat, conversion does not</h2>
+          <p>
+            Home receives 22,600 users every month. The decline starts inside the product experience, not at the traffic acquisition layer.
+          </p>
+        </div>
+        <figure class="chart-frame reveal">
+          <img src="assets/charts/07_monthly_stage_volume_log.png" alt="Monthly stage volume on a log scale across Home, Search, Payment, and Confirmation.">
+        </figure>
+      </section>
+
+      <section class="section-band" id="segments">
+        <div class="section-heading">
+          <p class="eyebrow">Segmentation</p>
+          <h2>Device explains more than gender</h2>
+          <p>
+            Gender is useful to include, but it does not explain the core decline. Device and month produce a much stronger diagnostic signal.
+          </p>
+        </div>
+
+        <div class="insight-row">
+          <article class="insight-tile cyan">
+            <span class="tile-label">Mobile issue</span>
+            <strong>Home to Search falls from about 80% to 20% after February.</strong>
+          </article>
+          <article class="insight-tile yellow">
+            <span class="tile-label">Desktop issue</span>
+            <strong>Search to Payment falls from about 15.9% to 4.0% after February.</strong>
+          </article>
+          <article class="insight-tile pink">
+            <span class="tile-label">Gender read</span>
+            <strong>Female conversion is 0.53%; male conversion is 0.47%. The gap is small.</strong>
+          </article>
+        </div>
+
+        <div class="chart-grid two">
+          <figure class="chart-frame reveal">
+            <img src="assets/charts/09_prepost_device_heatmap.png" alt="Pre and post February device heatmap showing where conversion rates changed.">
+          </figure>
+          <figure class="chart-frame reveal">
+            <img src="assets/charts/05_device_conversion_grid.png" alt="Monthly conversion rates by device across four funnel metrics.">
+          </figure>
+          <figure class="chart-frame reveal">
+            <img src="assets/charts/03_gender_monthly_distribution.png" alt="Monthly traffic distribution by gender.">
+          </figure>
+          <figure class="chart-frame reveal">
+            <img src="assets/charts/04_gender_conversion_grid.png" alt="Monthly conversion rates by gender across four funnel metrics.">
+          </figure>
+        </div>
+      </section>
+
+      <section class="section-band" id="impact">
+        <div class="section-heading">
+          <p class="eyebrow">Business Impact</p>
+          <h2>The post-February decline has measurable purchase impact</h2>
+          <p>
+            If March-April had kept the January-February funnel behavior, the site would have produced materially more confirmations.
+          </p>
+        </div>
+
+        <div class="chart-grid two">
+          <figure class="chart-frame reveal">
+            <img src="assets/charts/08_dropoff_waterfall.png" alt="Waterfall chart showing users lost at each funnel transition.">
+          </figure>
+          <figure class="chart-frame reveal">
+            <img src="assets/charts/10_recovery_potential.png" alt="Recovery potential comparison of actual March-April confirmations versus projected confirmations if January-February rates had held.">
+          </figure>
+        </div>
+      </section>
+
+      <section class="section-band" id="actions">
+        <div class="section-heading">
+          <p class="eyebrow">Recommended Actions</p>
+          <h2>Prioritize the breakpoints, then validate causes</h2>
+        </div>
+
+        <div class="action-grid">
+          <article class="action-item">
+            <span>01</span>
+            <h3>Audit March 1 changes</h3>
+            <p>Review product releases, tracking changes, search logic, marketing campaigns, and experiments around the beginning of March.</p>
+          </article>
+          <article class="action-item">
+            <span>02</span>
+            <h3>Fix mobile Home to Search</h3>
+            <p>Inspect mobile layout, search visibility, search affordance, page speed, and any tracking issue affecting mobile search events.</p>
+          </article>
+          <article class="action-item">
+            <span>03</span>
+            <h3>Improve desktop Search to Payment</h3>
+            <p>Review search relevance, product card quality, ranking, filters, product availability, and calls to action.</p>
+          </article>
+          <article class="action-item">
+            <span>04</span>
+            <h3>Reduce payment friction</h3>
+            <p>Audit payment errors, trust signals, form length, shipping cost visibility, available methods, and unexpected fees.</p>
+          </article>
+        </div>
+
+        <aside class="latex-panel">
+          <div>
+            <p class="eyebrow">Source Report</p>
+            <h2>LaTeX report included</h2>
+            <p>The original written report is bundled with this web report for submission or PDF compilation.</p>
+          </div>
+          <a class="download-button" href="assets/report/case_study_report.tex" download>Download .tex</a>
+        </aside>
+      </section>
+    </main>
+
+    <div class="modal" id="chartModal" aria-hidden="true">
+      <button class="modal-close" type="button" aria-label="Close chart preview">x</button>
+      <img src="" alt="">
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

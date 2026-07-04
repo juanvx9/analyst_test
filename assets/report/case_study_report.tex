@@ -1,0 +1,205 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{array}
+
+\graphicspath{{figures/}}
+
+\title{E-commerce Conversion Funnel Case Study}
+\author{Data Analyst Case Study}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section*{Executive Summary}
+
+The website receives a stable volume of users on the home page: 22,600 users per month from January to April 2015. However, the funnel shows major drop-offs before users reach purchase confirmation. Out of 90,400 users who land on the home page, only 452 complete the purchase, resulting in an overall conversion rate of 0.5\%.
+
+The most important finding is a sharp deterioration after February. The overall conversion rate drops from approximately 0.8\% in January-February to 0.2\% in March-April. This suggests that something changed around the beginning of March, such as a product change, tracking issue, marketing mix change, search experience issue, or failed experiment.
+
+Gender does not appear to be the main driver of the decline. Female users convert slightly better than male users, but the difference is small. Device and month explain the problem much better: mobile users suffer a large drop from Home to Search after February, while desktop users suffer a large drop from Search to Payment.
+
+\section*{Data and Methodology}
+
+The analysis combines the user table with the four page-level tables. Each user is flagged according to whether they reached each stage of the funnel:
+
+\begin{center}
+\texttt{Home $\rightarrow$ Search $\rightarrow$ Payment $\rightarrow$ Confirmation}
+\end{center}
+
+The available user attributes are date, device, and gender. Age is not available in the dataset, so it should not be included as a segmentation variable.
+
+\section*{Data Quality Checks}
+
+Before interpreting the funnel, the dataset was checked for consistency. These checks are important because an invalid funnel structure could lead to misleading conversion rates.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lrr}
+\toprule
+Table & Users & Duplicate User IDs \\
+\midrule
+User table & 90,400 & 0 \\
+Home page & 90,400 & 0 \\
+Search page & 45,200 & 0 \\
+Payment page & 6,030 & 0 \\
+Payment confirmation page & 452 & 0 \\
+\bottomrule
+\end{tabular}
+\caption{Basic data quality checks by table.}
+\end{table}
+
+The page tables also follow the expected funnel order:
+
+\begin{itemize}
+    \item All users in the Search table are present in the Home table.
+    \item All users in the Payment table are present in the Search table.
+    \item All users in the Confirmation table are present in the Payment table.
+\end{itemize}
+
+This means the funnel can be analyzed as a sequence of user progression from Home to Confirmation.
+
+\section*{Overall Funnel}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lrr}
+\toprule
+Stage & Users & Conversion from Previous Stage \\
+\midrule
+Home & 90,400 & 100.0\% \\
+Search & 45,200 & 50.0\% \\
+Payment & 6,030 & 13.3\% \\
+Confirmation & 452 & 7.5\% \\
+\bottomrule
+\end{tabular}
+\caption{Overall funnel volume and step-by-step conversion.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{overall_funnel_volume.png}
+\caption{Overall funnel volume.}
+\end{figure}
+
+The largest absolute losses happen before the payment confirmation page. Half of users do not move from Home to Search, and most users who search do not continue to Payment. The confirmation page is the final step, but the main business problem is that very few users reach it.
+
+\section*{Monthly Trend}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Month & Home $\rightarrow$ Search & Search $\rightarrow$ Payment & Payment $\rightarrow$ Confirmation & Overall \\
+\midrule
+2015-01 & 59.97\% & 17.63\% & 7.91\% & 0.84\% \\
+2015-02 & 60.56\% & 17.62\% & 7.17\% & 0.77\% \\
+2015-03 & 39.29\% & 7.11\% & 6.97\% & 0.19\% \\
+2015-04 & 40.18\% & 6.57\% & 7.71\% & 0.20\% \\
+\bottomrule
+\end{tabular}
+\caption{Monthly conversion rates by funnel step.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{monthly_conversion_rates.png}
+\caption{Monthly conversion rates by funnel step.}
+\end{figure}
+
+The home page traffic remains stable, but the conversion rates do not. After February, Home to Search conversion falls from about 60\% to about 40\%, and Search to Payment falls from about 17.6\% to about 6.8\%. This is the strongest evidence that a change after the second month negatively affected the funnel.
+
+\section*{Gender Analysis}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{gender_monthly_distribution.png}
+\caption{Monthly user distribution by gender.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{gender_monthly_conversion_rates.png}
+\caption{Monthly conversion rates by gender.}
+\end{figure}
+
+Gender is useful as a secondary segmentation, but it does not explain the main funnel decline. Female users have a slightly higher overall conversion rate than male users:
+
+\begin{itemize}
+    \item Female overall conversion: 0.53\%.
+    \item Male overall conversion: 0.47\%.
+\end{itemize}
+
+Both groups show the same deterioration after February, which suggests that the issue is not gender-specific.
+
+\section*{Device Analysis}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{device_monthly_conversion_rates.png}
+\caption{Monthly conversion rates by device.}
+\end{figure}
+
+Device is a much stronger segmentation than gender. The main issues are different by device:
+
+\begin{itemize}
+    \item Mobile Home to Search conversion drops from about 80\% in January-February to about 20\% in March-April.
+    \item Desktop Search to Payment conversion drops from about 15.9\% in January-February to about 4.0\% in March-April.
+    \item Payment to Confirmation remains low, but it is relatively stable compared with the earlier funnel steps.
+\end{itemize}
+
+This points to two different investigation areas: the mobile home/search experience and the desktop search/product selection experience.
+
+\section*{Key Findings}
+
+\begin{enumerate}
+    \item Home page traffic is stable at 22,600 users per month, so the main issue is not a decline in top-of-funnel traffic.
+    \item Overall conversion is very low: only 452 out of 90,400 users complete a purchase, equivalent to 0.5\%.
+    \item The largest deterioration happens after February. Overall conversion falls from approximately 0.8\% in January-February to approximately 0.2\% in March-April.
+    \item The Home to Search step drops sharply after February, from about 60\% to about 40\%.
+    \item The Search to Payment step also drops sharply after February, from about 17.6\% to about 6.8\%.
+    \item Gender does not explain the decline. Both female and male users show the same post-February deterioration.
+    \item Device is the most useful segmentation: mobile users show a severe Home to Search decline, while desktop users show a severe Search to Payment decline.
+\end{enumerate}
+
+\section*{Hypotheses}
+
+The data supports the following hypotheses:
+
+\begin{enumerate}
+    \item A change implemented around March may have damaged the funnel. This could be a UX change, search logic change, product ranking change, tracking issue, or marketing traffic quality issue.
+    \item The Home to Search step may have become less intuitive or less compelling, especially on mobile.
+    \item The Search to Payment step may have low product relevance, weak product presentation, poor search results, or insufficient motivation to click into a product.
+    \item The Payment to Confirmation step has friction. Possible causes include unexpected costs, low trust, too many form fields, payment errors, or limited payment options.
+\end{enumerate}
+
+These are hypotheses, not final causal conclusions. The data shows where users drop off; product analytics, event logs, session recordings, A/B tests, or user research would be needed to confirm the exact cause.
+
+\section*{Business Recommendations}
+
+\begin{enumerate}
+    \item Investigate all product, tracking, and marketing changes made around March 1, 2015.
+    \item Review the mobile Home to Search experience first, because the mobile decline is the most severe.
+    \item Review desktop search results and product click behavior, because Desktop Search to Payment conversion collapses after February.
+    \item Improve search result relevance and product cards: clearer product information, stronger calls to action, better ranking, and filters.
+    \item Audit the payment flow for friction: form length, errors, payment methods, trust signals, shipping costs, and unexpected fees.
+    \item Run controlled A/B tests before rolling out major funnel changes.
+\end{enumerate}
+
+\section*{Limitations}
+
+This analysis identifies where users drop off, but it does not prove the exact cause of the decline. The dataset only contains page-level progression and basic user attributes. It does not include event-level behavior, traffic source, product category, search queries, prices, errors, session duration, cart details, or payment failure reasons.
+
+As a result, explanations such as poor search relevance, confusing mobile UX, payment friction, or a failed March change should be treated as hypotheses. To confirm causality, the company should combine this analysis with product logs, release history, A/B test results, user session recordings, and qualitative user research.
+
+\section*{Conclusion}
+
+The core issue is not simply that users do not complete payment. The larger issue is that the funnel deteriorates sharply after February, especially before users reach Payment. The strongest next step is to investigate what changed around March and prioritize improvements to Mobile Home to Search and Desktop Search to Payment.
+
+\end{document}
