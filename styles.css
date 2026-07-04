@@ -333,6 +333,24 @@ h3 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.chart-grid.four {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.pie-section {
+  margin-top: 34px;
+  padding-top: 30px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.pie-section .section-heading {
+  margin-bottom: 22px;
+}
+
+.pie-grid .chart-frame {
+  min-height: 100%;
+}
+
 .split-section {
   display: grid;
   grid-template-columns: minmax(280px, 0.68fr) minmax(0, 1.32fr);
@@ -483,6 +501,7 @@ h3 {
   .hero-section,
   .split-section,
   .chart-grid.two,
+  .chart-grid.four,
   .insight-row,
   .action-grid {
     grid-template-columns: 1fr;
